@@ -87,3 +87,29 @@ def test_similar_neigh_distrib(data: pd.DataFrame, ref_data: pd.DataFrame, kl_th
 ########################################################
 # Implement here test_row_count and test_price_range   #
 ########################################################
+
+def test_row_count(data) -> None:
+    """
+    Checks that the size of the dataset is reasonable.
+    
+    Args:
+        data: Input DataFrame to test
+
+    Raises:
+        AssertionError: If the row count is not within the expected range
+    """
+    assert 15000 < data.shape[0] < 1000000
+
+def test_price_range(data, min_price, max_price) -> None:
+    """
+    Test if the price column is within the expected range.
+    
+    Args:
+        data: Input DataFrame to test
+        min_price: Minimum acceptable price
+        max_price: Maximum acceptable price
+
+    Raises:
+        AssertionError: If any price is outside the specified range
+    """
+    assert data['price'].between(min_price, max_price).all()

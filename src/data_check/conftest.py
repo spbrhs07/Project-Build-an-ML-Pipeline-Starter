@@ -69,3 +69,12 @@ def max_price(request):
         pytest.fail("You must provide max_price")
 
     return float(max_price)
+
+# This hook runs after the session and marks the W&B run failed if any tests failed
+def pytest_sessionfinish(session, exitstatus):
+    if wandb.run is not None:
+        # exitstatus != 0 means tests failed (or other error)
+        if exitstatus != 0:
+            wandb.finish(exit_code=1)
+        else:
+            wandb.finish(exit_code=0)
